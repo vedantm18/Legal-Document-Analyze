@@ -114,5 +114,9 @@ def get_analyses():
         
     return jsonify({"analyses": result}), 200
 
+@app.route('/api/auth/health', methods=['GET'])
+def auth_health():
+    return jsonify({"status": "healthy", "service": "Legal Auth Service", "version": "1.0.0"}), 200
+
 if __name__ == '__main__':
     app.run(host='0.0.0.0', port=5001, debug=True)

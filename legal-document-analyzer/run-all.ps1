@@ -164,16 +164,16 @@ if (!(Is-Running $FRONTEND_PID_FILE)) {
     Write-Host "Starting React frontend..."
     # Execute npm run dev and capture PID
     $npmCmd = "npm.cmd"
-    $proc = Start-Process -FilePath $npmCmd -ArgumentList "run", "dev" -WorkingDirectory $FRONTEND_DIR -WindowStyle Hidden -RedirectStandardOutput $FRONTEND_LOG -RedirectStandardError $FRONTEND_ERR -PassThru
+    $proc = Start-Process -FilePath $npmCmd -ArgumentList "run", "dev", "--", "--port", "3000" -WorkingDirectory $FRONTEND_DIR -WindowStyle Hidden -RedirectStandardOutput $FRONTEND_LOG -RedirectStandardError $FRONTEND_ERR -PassThru
     $proc.Id | Out-File $FRONTEND_PID_FILE -Encoding ASCII
 } else {
     Write-Host "Frontend already running"
 }
 
 Wait-For-Url "http://127.0.0.1:5000/health" "AI service" 180 2
-Wait-For-Url "http://127.0.0.1:5001/api/auth/me" "Auth service" 60 2
+Wait-For-Url "http://127.0.0.1:5001/api/auth/health" "Auth service" 60 2
 Wait-For-Url "http://127.0.0.1:8080/api/documents/health" "Spring backend" 60 2
-Wait-For-Url "http://127.0.0.1:3000" "Frontend" 60 2
+Wait-For-Url "http://localhost:3000" "Frontend" 60 2
 
 Write-Host "`nApplication started successfully.`n"
 Write-Host "Open in browser:"

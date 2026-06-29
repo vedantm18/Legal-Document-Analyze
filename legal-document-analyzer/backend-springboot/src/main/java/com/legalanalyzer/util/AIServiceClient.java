@@ -2,11 +2,13 @@ package com.legalanalyzer.util;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import org.apache.hc.client5.http.classic.HttpClient;
+import org.apache.hc.client5.http.config.RequestConfig;
 import org.apache.hc.client5.http.classic.methods.HttpPost;
 import org.apache.hc.client5.http.impl.classic.HttpClients;
 import org.apache.hc.core5.http.ContentType;
 import org.apache.hc.core5.http.io.entity.StringEntity;
 import org.apache.hc.core5.http.io.entity.EntityUtils;
+import org.apache.hc.core5.util.Timeout;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 
@@ -42,7 +44,12 @@ public class AIServiceClient {
     private String riskAnalysisEndpoint;
 
     private final ObjectMapper objectMapper = new ObjectMapper();
-    private final HttpClient httpClient = HttpClients.createDefault();
+        private final HttpClient httpClient = HttpClients.custom()
+        .setDefaultRequestConfig(RequestConfig.custom()
+            .setConnectionRequestTimeout(Timeout.ofMinutes(2))
+            .setResponseTimeout(Timeout.ofMinutes(10))
+            .build())
+        .build();
 
     /**
      * Send complete analysis request to AI service
@@ -116,3 +123,4 @@ public class AIServiceClient {
         }
     }
 }
+

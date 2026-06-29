@@ -120,3 +120,19 @@ secrets.properties
 .project
 .settings/
 .classpath
+
+# MongoDB
+.mongodb-data/
+
+# Runtime files
+.run/
+
+# Python
+**/.venv/
+**/__pycache__/
+
+# Node
+frontend/node_modules/
+
+# Spring Boot
+backend-springboot/target/
